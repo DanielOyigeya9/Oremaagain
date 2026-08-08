@@ -1,0 +1,8 @@
+const defaultListings=[
+ {id:'plot-001',type:'property',title:'Residential Plot, Lekki',location:'Lekki, Lagos',price:'₦45,000,000',image:'img/bg-img/feature1.jpg'},
+ {id:'auto-001',type:'automobile',title:'Toyota Land Cruiser Prado',location:'Lagos, Nigeria',price:'₦78,500,000',image:'img/bg-img/feature4.jpg'},
+ {id:'plot-002',type:'property',title:'Dry Land, Ibeju-Lekki',location:'Ibeju-Lekki, Lagos',price:'₦18,000,000',image:'img/bg-img/feature2.jpg'}
+];
+function getListings(){try{return JSON.parse(localStorage.getItem('orema-listings'))||defaultListings}catch{return defaultListings}}
+function renderListings(filter='all'){const grid=document.querySelector('#listingGrid');if(!grid)return;const listings=getListings().filter(item=>filter==='all'||item.type===filter);grid.innerHTML=listings.map(item=>`<article class="listing-card"><img src="${item.image||'img/bg-img/feature1.jpg'}" alt="${item.title}"><div class="listing-card__body"><span class="listing-card__type">${item.type}</span><h3>${item.title}</h3><p>${item.location}</p><strong>${item.price}</strong></div></article>`).join('');document.querySelector('#emptyState').hidden=listings.length!==0}
+document.querySelector('#year')?.append(new Date().getFullYear());renderListings();document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(item=>item.classList.remove('active'));button.classList.add('active');renderListings(button.dataset.filter)}));document.querySelector('.menu-button')?.addEventListener('click',event=>{const nav=document.querySelector('.nav-links');nav.classList.toggle('open');event.currentTarget.setAttribute('aria-expanded',nav.classList.contains('open'))});
