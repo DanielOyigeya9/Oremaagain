@@ -12,7 +12,7 @@ const SUPABASE_URL =
   'https://sfmmbjoamxlgxhxausiv.supabase.co';
 
 const SUPABASE_ANON_KEY =
-  'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNmbW1iam9hbXhsZ3hoeGF1c2l2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NDUyODMsImV4cCI6MjA5NDMyMTI4M30.N84kq1uZNOQjByvDlhekhlBPY4Mu0OwitxSst1PNgrk';
 
 const supabaseClient =
   window.supabase.createClient(
@@ -26,7 +26,7 @@ const supabaseClient =
    ============================================================ */
 
 const WEB3FORMS_ACCESS_KEY =
-  'YOUR_WEB3FORMS_ACCESS_KEY';
+  '333a8264-75f4-48a9-9e9f-8a07dc8ffb80';
 
 
 /* ============================================================
